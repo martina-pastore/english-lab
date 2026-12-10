@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <title>English Learning Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="English Learning Lab, home">
+      <span class="brand-mark">✦</span><span>English Learning Lab</span>
+    </a>
+    <span class="top-note">Piattaforma didattica</span>
+  </header>
+
+  <main class="shell">
+    <section id="homeView" class="view">
+      <div class="hero">
+        <p class="eyebrow">BENVENUTO NEL LABORATORIO</p>
+        <h1>Impara, esercitati,<br><span>mettiti alla prova.</span></h1>
+        <p class="intro">Scegli la tua classe per accedere alle attività didattiche.</p>
+      </div>
+      <div class="class-grid">
+        <button class="class-card class-one" id="classOneBtn">
+          <span class="class-icon">01</span>
+          <span class="class-copy"><small>PRIMO ANNO · SCUOLA SUPERIORE</small><strong>Classe Prima</strong><em>Attività in preparazione</em></span>
+          <span class="card-arrow">↗</span>
+        </button>
+        <button class="class-card class-three" id="classThreeBtn">
+          <span class="class-icon">03</span>
+          <span class="class-copy"><small>TERZO ANNO · SCUOLA SUPERIORE</small><strong>Classe Terza</strong><em>Vocabulary Lab · 3 attività</em></span>
+          <span class="card-arrow">↗</span>
+        </button>
+      </div>
+      <p class="home-foot">Un ambiente di apprendimento pensato per la classe.</p>
+    </section>
+
+    <section id="classOneView" class="view hidden">
+      <button class="back-link" data-home>← Torna alle classi</button>
+      <div class="section-heading">
+        <p class="eyebrow">PRIMO ANNO · SCUOLA SUPERIORE</p>
+        <h1>Classe Prima</h1>
+        <p class="intro">Questa sezione è in preparazione. Le attività verranno aggiunte qui.</p>
+      </div>
+      <div class="empty-state">
+        <div class="empty-icon">✎</div>
+        <h2>Stiamo preparando il materiale</h2>
+        <p>Quando avrai definito gli argomenti e gli esercizi, costruiremo insieme questa sezione.</p>
+      </div>
+    </section>
+
+    <section id="classThreeView" class="view hidden">
+      <button class="back-link" data-home>← Torna alle classi</button>
+      <div class="lab-header">
+        <div class="lab-brand"><span class="brand-mark">✦</span><div><strong>Vocab Lab</strong><small>CLASSE TERZA · B1/B2 EDITION</small></div></div>
+        <button class="word-list-btn" id="wordListBtn">▤ <span>Word List</span> <b id="wordCount">75</b></button>
+      </div>
+      <div class="lab-content">
+        <div class="section-heading centered">
+          <p class="eyebrow">CLASSE TERZA · VOCABULARY TRAINING</p>
+          <h1>Scegli la tua sfida lessicale</h1>
+          <p class="intro">Allenati sul lessico delle unità oppure concentrati su una categoria specifica.</p>
+        </div>
+
+        <div class="step-block">
+          <label class="step-label">1. SELEZIONA L'UNITÀ</label>
+          <div class="choice-row" id="unitChoices">
+            <button class="choice active" data-unit="all">▱ <span>Tutte le unità</span><b id="allCount">75</b></button>
+            <button class="choice" data-unit="1">◈ <span>Unit 1: Personality</span><b>30</b></button>
+            <button class="choice" data-unit="2">▦ <span>Unit 2: Entertainment</span><b>45</b></button>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <label class="step-label">2. FILTRA PER CATEGORIA SPECIFICA</label>
+          <div class="chips" id="categoryChoices">
+            <button class="chip active" data-category="all">Tutte le categorie <b data-count="all"></b></button>
+            <button class="chip" data-category="personality">Personality &amp; Character <b data-count="personality"></b></button>
+            <button class="chip" data-category="prefixes">Negative Prefixes <b data-count="prefixes"></b></button>
+            <button class="chip" data-category="everyday1">Everyday English U1 <b data-count="everyday1"></b></button>
+            <button class="chip" data-category="extreme">Extreme Adjectives <b data-count="extreme"></b></button>
+            <button class="chip" data-category="ed_ing">-ed &amp; -ing Adjectives <b data-count="ed_ing"></b></button>
+            <button class="chip" data-category="phrasal">Phrasal Verbs <b data-count="phrasal"></b></button>
+            <button class="chip" data-category="everyday2">Everyday English U2 <b data-count="everyday2"></b></button>
+          </div>
+        </div>
+
+        <div class="length-row">
+          <strong>☷ &nbsp;Lunghezza sessione:</strong>
+          <div class="length-options">
+            <button class="length active" data-length="10">10 domande</button>
+            <button class="length" data-length="20">20 domande</button>
+            <button class="length" data-length="all">Set completo</button>
+          </div>
+        </div>
+
+        <div class="step-block game-step">
+          <label class="step-label">3. AVVIA UNA MODALITÀ DI GIOCO</label>
+          <div class="game-grid">
+            <article class="game-card meaning">
+              <div class="game-icon">⌕</div><h2>Meaning Match</h2>
+              <p>Collega la definizione in inglese alla parola corretta tra quattro alternative.</p>
+              <button class="launch" data-game="meaning">Gioca&nbsp; →</button>
+            </article>
+            <article class="game-card context">
+              <div class="game-icon">“ ”</div><h2>Context Challenge</h2>
+              <p>Completa la frase scegliendo la parola più adatta al contesto.</p>
+              <button class="launch" data-game="context">Gioca&nbsp; →</button>
+            </article>
+            <article class="game-card speed">
+              <div class="game-icon">◴</div><h2>Speed Blitz (60s)</h2>
+              <p>Sfida il tempo! Rispondi a più definizioni possibili in 60 secondi.</p>
+              <button class="launch" data-game="speed">Sfida a tempo&nbsp; ↗</button>
+            </article>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <section id="gameView" class="view hidden">
+      <button class="back-link" id="exitGame">← Torna a Vocab Lab</button>
+      <div class="quiz-panel">
+        <div class="quiz-top"><span id="gameName">Meaning Match</span><span id="progress">1 / 10</span></div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div class="quiz-meta"><span id="categoryLabel">VOCABULARY</span><span id="timerLabel" class="hidden">01:00</span></div>
+        <h1 id="question">Question</h1>
+        <p id="questionHint" class="question-hint"></p>
+        <div id="answers" class="answers"></div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <div class="quiz-bottom"><span id="scoreLabel">Punteggio: 0</span><button id="nextBtn" class="primary-btn" disabled>Prossima domanda →</button></div>
+      </div>
+      <div id="resultPanel" class="result-panel hidden">
+        <div class="result-icon">✦</div><p class="eyebrow">SESSIONE COMPLETATA</p><h1 id="resultTitle">Ottimo lavoro!</h1>
+        <p id="resultText"></p><div class="result-score" id="resultScore">0 / 10</div>
+        <button class="primary-btn" id="againBtn">Torna alle attività</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="wordDialog">
+    <div class="dialog-head"><div><p class="eyebrow">CLASSE TERZA</p><h2>Word List</h2></div><button class="close-dialog" id="closeWords">×</button></div>
+    <p class="dialog-note">Consulta le parole, le traduzioni e gli esempi per imparare il lessico nel suo contesto.</p>
+    <div id="wordTable" class="word-table"></div>
+  </dialog>
+  <script src="vocabulary.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

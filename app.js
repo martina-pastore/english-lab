@@ -3,7 +3,7 @@
  const views = ["homeView","classOneView","classThreeView","gameView"];
  const show = id => views.forEach(v => $("#"+v).classList.toggle("hidden",v!==id));
  const vocab = window.VOCABULARY || [];
- let unit="all", category="all", sessionSize="10", game="meaning", questions=[], index=0, score=0, locked=false, timer=null, seconds=60;
+ let unit="all", category="all", sessionSize="10", game="meaning", questions=[], activePool=[], index=0, score=0, locked=false, timer=null, seconds=60;
  const categoryNames={personality:"Personality & Character",prefixes:"Negative Prefixes",everyday1:"Everyday English U1",extreme:"Extreme Adjectives",ed_ing:"-ed & -ing Adjectives",phrasal:"Phrasal Verbs",everyday2:"Everyday English U2"};
  $("#wordCount").textContent=vocab.length; $("#allCount").textContent=vocab.length;
  document.querySelectorAll("[data-count]").forEach(el=>{const key=el.dataset.count;el.textContent=key==="all"?vocab.length:vocab.filter(v=>v.category===key).length;});
@@ -35,10 +35,10 @@
  $("#nextBtn").onclick=()=>{if(index+1>=questions.length){finish();return;}index++;renderQuestion();};
  function shuffle(a){return [...a].sort(()=>Math.random()-.5);}
  function start(mode){
-   game=mode;let pool=vocab.filter(v=>(unit==="all"||String(v.unit)===unit)&&(category==="all"||v.category===category));
-   if(pool.length<2){alert("Non ci sono abbastanza vocaboli in questo filtro. Seleziona un'altra unità o categoria.");return;}
-   const requestedCount = sessionSize === "all" ? pool.length : Number.parseInt(sessionSize,10);
-   questions=shuffle(pool).slice(0, Number.isFinite(requestedCount) ? requestedCount : pool.length);
+   game=mode;activePool=vocab.filter(v=>(unit==="all"||String(v.unit)===unit)&&(category==="all"||v.category===category));
+   if(activePool.length<2){alert("Non ci sono abbastanza vocaboli in questo filtro. Seleziona un'altra unità o categoria.");return;}
+   const requestedCount = sessionSize === "all" ? activePool.length : Number.parseInt(sessionSize,10);
+   questions=shuffle(activePool).slice(0, Number.isFinite(requestedCount) ? requestedCount : activePool.length);
    index=0;score=0;locked=false;seconds=60;clearInterval(timer);
    $("#resultPanel").classList.add("hidden");$(".quiz-panel").classList.remove("hidden");
    $("#gameName").textContent=mode==="meaning"?"Meaning Match":mode==="context"?"Context Challenge":"Speed Blitz";
@@ -52,7 +52,7 @@
    $("#categoryLabel").textContent=`UNIT ${q.unit} · ${(categoryNames[q.category]||"VOCABULARY").toUpperCase()}`;
    $("#questionHint").textContent=game==="meaning"?"Scegli la parola che corrisponde alla definizione.":game==="context"?"Completa la frase selezionando la parola corretta.":"Quale parola corrisponde a questa definizione?";
    $("#question").textContent=game==="context"?q.example.replace(new RegExp("\\b"+q.word.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i"),"________"):q.meaning;
-   let options=shuffle([q,...shuffle(vocab.filter(x=>x.word!==q.word)).slice(0,3)]);
+   let options=shuffle([q,...shuffle(activePool.filter(x=>x.word!==q.word)).slice(0,3)]);
    $("#answers").innerHTML=options.map(o=>`<button class="answer" data-answer="${esc(o.word)}">${esc(o.word)}</button>`).join("");
    $("#answers").querySelectorAll("button").forEach(b=>b.onclick=()=>answer(b,q));
    $("#feedback").textContent="";$("#feedback").className="feedback";$("#scoreLabel").textContent=`Punteggio: ${score}`;
